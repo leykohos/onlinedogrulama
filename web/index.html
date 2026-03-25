@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Devlet Bütünleşik Oturum Açma Sistemi</title>
+    <!-- Modern font -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Socket.io client -->
+    <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Logo / Header -->
+        <header class="header">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L3 6V11.2C3 16.3 6.9 21 12 22C17.1 21 21 16.3 21 11.2V6L12 2ZM12 19.9C8.3 19 5.2 15.3 5.2 11.2V7.7L12 4.7L18.8 7.7V11.2C18.8 15.3 15.7 19 12 19.9ZM11 15H13V17H11V15ZM11 7H13V13H11V7Z" fill="#e53935"/>
+                </svg>
+                <span>Türkiye.gov.tr - Güvenli Giriş</span>
+            </div>
+        </header>
+
+        <!-- Login Section -->
+        <section id="login-section" class="card fade-in">
+            <h2>Sisteme Giriş Yap</h2>
+            <p class="subtitle">T.C. Kimlik Numaranız ve E-Devlet Şifreniz ile giriş yapabilirsiniz.</p>
+            
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="username">T.C. Kimlik No</label>
+                    <input type="text" id="username" placeholder="Örn: admin" required autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label for="password">E-Devlet Şifresi</label>
+                    <input type="password" id="password" placeholder="Örn: admin" required>
+                </div>
+                <div id="error-message" class="error-msg hidden">Hatalı bilgi girdiniz. Lütfen kontrol ediniz.</div>
+                
+                <button type="submit" class="btn-primary" id="login-btn">
+                    <span>Giriş Yap</span>
+                    <div class="spinner hidden" id="login-spinner"></div>
+                </button>
+            </form>
+        </section>
+
+        <!-- Waiting for Verification Section -->
+        <section id="verification-section" class="card hidden">
+            <div class="verification-content">
+                <div class="icon-pulse">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#2196f3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                        <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                    </svg>
+                </div>
+                <h2>Mobil Onay Bekleniyor</h2>
+                <p>Güvenliğiniz için giriş işleminizi mobil uygulamanızdan onaylamanız gerekmektedir.</p>
+                
+                <div class="timer-container">
+                    <svg class="progress-ring" width="120" height="120">
+                        <circle class="progress-ring__circle_bg" stroke="#e0e0e0" stroke-width="8" fill="transparent" r="52" cx="60" cy="60"/>
+                        <circle class="progress-ring__circle" stroke="#2196f3" stroke-width="8" fill="transparent" r="52" cx="60" cy="60"/>
+                    </svg>
+                    <div class="time-left" id="time-left-display">60</div>
+                </div>
+                
+                <p class="warning-text">Lütfen telefonunuza gelen bildirimi onaylayınız.</p>
+                <div id="verify-status" class="status-msg"></div>
+            </div>
+        </section>
+
+        <!-- Success Section -->
+        <section id="success-section" class="card hidden">
+            <div class="success-content">
+                <div class="success-icon">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#4caf50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                </div>
+                <h2>Giriş Başarılı</h2>
+                <p>Mobil onay alındı. Sisteme yönlendiriliyorsunuz...</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
